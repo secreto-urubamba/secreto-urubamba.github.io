@@ -810,7 +810,7 @@ function renderContact() {
   var address = isConfigured(config.direccion_exacta) ? String(config.direccion_exacta).trim() : "";
   var hours = isConfigured(config.horario_atencion) ? String(config.horario_atencion).trim() : "";
   var contactDetails = "";
-  var contactButtons = '<a class="btn" href="https://instagram.com/secreto.cocktail" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a>';
+  var contactButtons = '<a class="btn" href="https://instagram.com/secretococtailandfood" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a>';
 
   if (/^\d{8,15}$/.test(phone)) {
     contactDetails += '<p>Pedidos por WhatsApp: ' + escapeHTML(config.whatsapp_pedidos) + '</p>';
