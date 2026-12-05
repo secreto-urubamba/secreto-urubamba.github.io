@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Una carta creada para disfrutar, compartir y descubrir nuevas combinaciones. Explora nuestra selección de platos, cócteles y bebidas.">
+  <title>Secreto Urubamba — Sabores para descubrir</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #17251d;
+      --green: #355b43;
+      --cream: #f5f0e5;
+      --gold: #d7ad64;
+      --ink: #253129;
+      --muted: #657067;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    a { color: inherit; }
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 1.5rem;
+      text-align: center;
+      color: #fffaf0;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(79, 111, 77, .56), transparent 58%),
+        linear-gradient(145deg, #182820, #263d2e 56%, #17251d);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      width: 25rem;
+      height: 25rem;
+      border: 1px solid rgba(215, 173, 100, .25);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -15rem; left: -9rem; }
+    .hero::after { right: -12rem; bottom: -17rem; width: 34rem; height: 34rem; }
+    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--gold);
+      font: 600 .76rem/1.4 system-ui, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 1.2rem 0; font-size: clamp(3.2rem, 9vw, 6.8rem); font-weight: 400; line-height: .95; }
+    h1 span { color: var(--gold); font-style: italic; }
+    .hero p { max-width: 560px; margin: 1.5rem auto 2rem; color: #e1e4d9; font: 1.08rem/1.8 system-ui, sans-serif; }
+    .button {
+      display: inline-block;
+      padding: .9rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: #fffaf0;
+      font: 600 .8rem/1 system-ui, sans-serif;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s, color .2s;
+    }
+    .button:hover, .button:focus-visible { background: var(--gold); color: var(--forest); }
+    main { max-width: 1080px; margin: 0 auto; padding: 5.5rem 1.5rem; }
+    .intro { max-width: 680px; margin: 0 auto 3.5rem; text-align: center; }
+    .intro h2 { margin: .7rem 0 1rem; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 400; }
+    .intro p { color: var(--muted); font: 1rem/1.8 system-ui, sans-serif; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card {
+      min-height: 245px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: #e9e3d5;
+      border-top: 2px solid var(--gold);
+    }
+    .card .number { color: var(--green); font: 600 .75rem system-ui, sans-serif; letter-spacing: .16em; }
+    .card h3 { margin: .8rem 0 .45rem; font-size: 1.9rem; font-weight: 400; }
+    .card p { margin: 0; color: var(--muted); font: .94rem/1.65 system-ui, sans-serif; }
+    .closing { margin-top: 4.5rem; padding: 3rem 1.5rem; background: var(--forest); color: #fffaf0; text-align: center; }
+    .closing h2 { margin: 0 0 .8rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; }
+    .closing p { margin: 0; color: #d8ded5; font: 1rem/1.7 system-ui, sans-serif; }
+    footer { padding: 1.5rem; color: var(--muted); text-align: center; font: .8rem system-ui, sans-serif; }
+    @media (max-width: 700px) {
+      .hero { min-height: 78vh; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 190px; }
+      main { padding-top: 4rem; padding-bottom: 4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Una experiencia para compartir</div>
+      <h1>Secreto <span>Urubamba</span></h1>
+      <p>Una carta creada para disfrutar, compartir y descubrir nuevas combinaciones. Encuentra tu próximo sabor favorito.</p>
+      <a class="button" href="#carta">Descubre nuestra carta</a>
+    </div>
+  </header>
+
+  <main id="carta">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="eyebrow">Hecho para disfrutar</div>
+      <h2 id="intro-title">Sabores que cuentan historias</h2>
+      <p>Explora una selección pensada para cada momento: desde algo delicioso para compartir hasta una bebida para brindar.</p>
+    </section>
+
+    <section class="cards" aria-label="Secciones de la carta">
+      <article class="card">
+        <div class="number">01 / PARA DISFRUTAR</div>
+        <h3>Platos</h3>
+        <p>Propuestas llenas de sabor para descubrir y compartir.</p>
+      </article>
+      <article class="card">
+        <div class="number">02 / PARA BRINDAR</div>
+        <h3>Cócteles</h3>
+        <p>Combinaciones especiales para acompañar buenos momentos.</p>
+      </article>
+      <article class="card">
+        <div class="number">03 / PARA TODOS</div>
+        <h3>Bebidas</h3>
+        <p>Una selección para encontrar el acompañamiento perfecto.</p>
+      </article>
+    </section>
+  </main>
+
+  <section class="closing">
+    <h2>Tu próxima historia empieza aquí</h2>
+    <p>Ven con curiosidad. Quédate por el sabor.</p>
+  </section>
+  <footer>Secreto Urubamba · Una invitación a descubrir</footer>
+</body>
+</html>
