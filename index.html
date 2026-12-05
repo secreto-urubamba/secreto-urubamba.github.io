@@ -1,146 +1,964 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17251d">
-  <meta name="description" content="Una carta creada para disfrutar, compartir y descubrir nuevas combinaciones. Explora nuestra selección de platos, cócteles y bebidas.">
-  <title>Secreto Urubamba — Sabores para descubrir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>Secreto Cocktail and Food · Carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --forest: #17251d;
-      --green: #355b43;
-      --cream: #f5f0e5;
-      --gold: #d7ad64;
-      --ink: #253129;
-      --muted: #657067;
+      --gold: #d4af37;
+      --cream: #f8f6e7;
+      --muted: #b9b4a5;
+      --line: rgba(212, 175, 55, .24);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Georgia, 'Times New Roman', serif;
     }
-    a { color: inherit; }
-    .hero {
-      min-height: 88vh;
-      display: grid;
-      place-items: center;
-      padding: 5rem 1.5rem;
-      text-align: center;
-      color: #fffaf0;
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(79, 111, 77, .56), transparent 58%),
-        linear-gradient(145deg, #182820, #263d2e 56%, #17251d);
-      position: relative;
-      overflow: hidden;
+
+    html {
+      scroll-behavior: smooth;
     }
-    .hero::before, .hero::after {
-      content: '';
-      position: absolute;
-      width: 25rem;
-      height: 25rem;
-      border: 1px solid rgba(215, 173, 100, .25);
-      border-radius: 50%;
-      pointer-events: none;
+
+    body {
+      min-height: 100vh;
+      background: #080808;
+      color: var(--cream);
+      font-family: var(--sans);
     }
-    .hero::before { top: -15rem; left: -9rem; }
-    .hero::after { right: -12rem; bottom: -17rem; width: 34rem; height: 34rem; }
-    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
-    .eyebrow {
-      color: var(--gold);
-      font: 600 .76rem/1.4 system-ui, sans-serif;
-      letter-spacing: .24em;
-      text-transform: uppercase;
+
+    button,
+    a {
+      font: inherit;
     }
-    h1 { margin: 1.2rem 0; font-size: clamp(3.2rem, 9vw, 6.8rem); font-weight: 400; line-height: .95; }
-    h1 span { color: var(--gold); font-style: italic; }
-    .hero p { max-width: 560px; margin: 1.5rem auto 2rem; color: #e1e4d9; font: 1.08rem/1.8 system-ui, sans-serif; }
-    .button {
-      display: inline-block;
-      padding: .9rem 1.5rem;
-      border: 1px solid var(--gold);
-      color: #fffaf0;
-      font: 600 .8rem/1 system-ui, sans-serif;
-      letter-spacing: .12em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background .2s, color .2s;
+
+    .site {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -10%, #30250a 0, #111 36%, #080808 72%);
     }
-    .button:hover, .button:focus-visible { background: var(--gold); color: var(--forest); }
-    main { max-width: 1080px; margin: 0 auto; padding: 5.5rem 1.5rem; }
-    .intro { max-width: 680px; margin: 0 auto 3.5rem; text-align: center; }
-    .intro h2 { margin: .7rem 0 1rem; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 400; }
-    .intro p { color: var(--muted); font: 1rem/1.8 system-ui, sans-serif; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .card {
-      min-height: 245px;
-      padding: 2rem;
+
+    .topbar,
+    .hero,
+    .menu-wrap {
+      width: min(100%, 1240px);
+      margin: 0 auto;
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background: #e9e3d5;
-      border-top: 2px solid var(--gold);
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 34px;
+      border-bottom: 1px solid var(--line);
     }
-    .card .number { color: var(--green); font: 600 .75rem system-ui, sans-serif; letter-spacing: .16em; }
-    .card h3 { margin: .8rem 0 .45rem; font-size: 1.9rem; font-weight: 400; }
-    .card p { margin: 0; color: var(--muted); font: .94rem/1.65 system-ui, sans-serif; }
-    .closing { margin-top: 4.5rem; padding: 3rem 1.5rem; background: var(--forest); color: #fffaf0; text-align: center; }
-    .closing h2 { margin: 0 0 .8rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; }
-    .closing p { margin: 0; color: #d8ded5; font: 1rem/1.7 system-ui, sans-serif; }
-    footer { padding: 1.5rem; color: var(--muted); text-align: center; font: .8rem system-ui, sans-serif; }
-    @media (max-width: 700px) {
-      .hero { min-height: 78vh; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 190px; }
-      main { padding-top: 4rem; padding-bottom: 4rem; }
+
+    .brand {
+      flex: 0 1 260px;
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    .brand-logo {
+      display: block;
+      width: min(100%, 250px);
+      height: auto;
+    }
+
+    .tagline {
+      color: #eee5cb;
+      font: italic 14px var(--serif);
+      text-align: center;
+    }
+
+    .header-meta {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 34px;
+      padding: 42px 34px 32px;
+    }
+
+    .eyebrow {
+      margin-bottom: 13px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 600px;
+      font: 500 clamp(34px, 5vw, 58px)/1.06 var(--serif);
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-copy p {
+      max-width: 510px;
+      margin-top: 16px;
+      color: #c6c0b1;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .hero-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #b8922a, var(--gold), #b8922a);
+      color: #090909;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-cta {
+      margin-top: 22px;
+      padding: 12px 22px;
+      letter-spacing: .08em;
+    }
+
+    .hero-photo {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .45);
+      border-radius: 18px;
+      background: #211b0d;
+    }
+
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.78);
+    }
+
+    .hero-photo::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+      content: "";
+    }
+
+    .hero-caption {
+      position: absolute;
+      z-index: 1;
+      bottom: 20px;
+      left: 22px;
+      color: #fff;
+      font: italic 19px var(--serif);
+    }
+
+    .menu-wrap {
+      padding: 10px 34px 60px;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .menu-head h2 {
+      color: var(--gold);
+      font: 500 30px var(--serif);
+    }
+
+    .menu-head p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-nav button {
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: #14130f;
+      color: #d8d1bd;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .category-nav button span {
+      display: inline-flex;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .category-nav button svg {
+      stroke: currentColor;
+    }
+
+    .category-nav button.is-active,
+    .category-nav button:hover,
+    .category-nav button:focus-visible {
+      border-color: var(--gold);
+      outline-color: var(--gold);
+      background: var(--gold);
+      color: #090909;
+    }
+
+    main {
+      min-height: 320px;
+    }
+
+    .menu-message {
+      padding: 28px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .menu-message.error {
+      border-color: rgba(230, 100, 80, .55);
+      color: #f0b5a8;
+    }
+
+    .section-title {
+      margin: 28px 0 13px;
+      color: var(--gold);
+      font: 500 19px var(--serif);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ornament {
+      height: 1px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: .55;
+    }
+
+    .items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 15px;
+      padding: 12px;
+      border: 1px solid rgba(212, 175, 55, .14);
+      border-radius: 14px;
+      background: linear-gradient(120deg, #171612, #10100e);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, .55);
+    }
+
+    .item-photo {
+      display: grid;
+      flex: 0 0 112px;
+      width: 112px;
+      height: 104px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .35);
+      border-radius: 10px;
+      background: #201b0d;
+    }
+
+    .item-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      color: #fff;
+      font: 500 17px var(--serif);
+    }
+
+    .item-description {
+      margin-top: 5px;
+      color: #bcb7a9;
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .item-price {
+      margin-top: 8px;
+      color: var(--gold);
+      font: 500 16px var(--serif);
+    }
+
+    .drink-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, .13);
+      font: 500 15px var(--serif);
+    }
+
+    .drink-row-name {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
+    }
+
+    .drink-row-name img {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 44px;
+      border: 1px solid rgba(212, 175, 55, .35);
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .drink-row b {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .note {
+      margin: 12px 0;
+      color: var(--gold);
+      font: italic 13px var(--serif);
+    }
+
+    .happy-hour {
+      max-width: 560px;
+      margin-top: 32px;
+      padding: 20px;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      background: linear-gradient(120deg, #211a08, #0c0c0b);
+      text-align: center;
+    }
+
+    .happy-hour h3 {
+      color: var(--gold);
+      font: 500 22px var(--serif);
+      letter-spacing: .2em;
+    }
+
+    .happy-hour p {
+      margin: 7px 0;
+      font: 500 20px var(--serif);
+    }
+
+    .happy-hour i {
+      color: #d7c58e;
+      font: italic 13px var(--serif);
+    }
+
+    .info {
+      max-width: 560px;
+      margin: 30px auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #111;
+      font-size: 13px;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .info-logo {
+      display: block;
+      width: min(100%, 220px);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .info .tag {
+      margin: 16px 0;
+    }
+
+    .btn {
+      margin: 10px 5px;
+      padding: 11px 20px;
+    }
+
+    .btn.outline {
+      border: 1px solid var(--gold);
+      background: none;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 22px;
+      border-top: 1px solid var(--line);
+      color: #8f897a;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        justify-content: center;
+        padding: 14px 18px;
+      }
+
+      .brand {
+        flex-basis: auto;
+      }
+
+      .brand-logo {
+        width: min(52vw, 210px);
+      }
+
+      .tagline,
+      .header-meta {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 18px 22px;
+      }
+
+      .hero-photo {
+        grid-row: 1;
+        height: clamp(180px, 58vw, 260px);
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 10vw, 44px);
+      }
+
+      .menu-wrap {
+        padding: 12px 16px 38px;
+      }
+
+      .menu-head {
+        display: block;
+      }
+
+      .menu-head p {
+        margin-top: 6px;
+      }
+
+      .category-nav {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 9px 0 12px;
+        background: #090909;
+      }
+
+      .category-nav button {
+        min-width: 0;
+        padding: 9px 3px;
+        border-radius: 10px;
+        font-size: clamp(9px, 2.8vw, 11px);
+      }
+
+      .category-nav button span {
+        display: flex;
+        justify-content: center;
+        margin: 0 0 4px;
+      }
+
+      .items {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .item {
+        gap: 12px;
+        padding: 9px;
+      }
+
+      .item-photo {
+        flex-basis: 94px;
+        width: 94px;
+        height: 92px;
+      }
+
+      .item-name {
+        font-size: 16px;
+      }
+
+      .section-title {
+        margin-top: 24px;
+        font-size: 17px;
+      }
+
+      .drink-row {
+        font-size: 14px;
+      }
+
+      .info {
+        padding: 22px 16px;
+      }
+
+      footer {
+        padding: 18px 16px;
+        font-size: 9px;
+        line-height: 1.8;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1050px) {
+      .items {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 22px;
+      }
+
+      .hero-photo {
+        height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">Una experiencia para compartir</div>
-      <h1>Secreto <span>Urubamba</span></h1>
-      <p>Una carta creada para disfrutar, compartir y descubrir nuevas combinaciones. Encuentra tu próximo sabor favorito.</p>
-      <a class="button" href="#carta">Descubre nuestra carta</a>
-    </div>
-  </header>
+  <div class="site">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Secreto Cocktail and Food, inicio">
+        <img
+          class="brand-logo"
+          src="Logotipo%20dorado%20de%20Secreto.png"
+          alt="Secreto Cocktail and Food"
+          width="250"
+          height="132"
+        >
+      </a>
+      <p class="tagline" id="business-slogan">El placer de descubrir algo diferente.</p>
+      <p class="header-meta">FOOD &amp; COCKTAILS<br><span id="business-location">URUBAMBA · CUSCO</span></p>
+    </header>
 
-  <main id="carta">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="eyebrow">Hecho para disfrutar</div>
-      <h2 id="intro-title">Sabores que cuentan historias</h2>
-      <p>Explora una selección pensada para cada momento: desde algo delicioso para compartir hasta una bebida para brindar.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" id="business-eyebrow">Una experiencia para descubrir</p>
+        <h1 id="hero-title">Sabores que guardan <em>un secreto.</em></h1>
+        <p>
+          Una carta creada para disfrutar, compartir y descubrir nuevas
+          combinaciones. Explora nuestra selección de platos, cócteles y bebidas.
+        </p>
+        <a class="hero-cta" href="#carta">EXPLORAR LA CARTA</a>
+      </div>
+      <div class="hero-photo">
+        <img
+          src="portada.png"
+          alt="Ambiente cálido de restaurante"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <p class="hero-caption">El secreto está en cada detalle.</p>
+      </div>
     </section>
 
-    <section class="cards" aria-label="Secciones de la carta">
-      <article class="card">
-        <div class="number">01 / PARA DISFRUTAR</div>
-        <h3>Platos</h3>
-        <p>Propuestas llenas de sabor para descubrir y compartir.</p>
-      </article>
-      <article class="card">
-        <div class="number">02 / PARA BRINDAR</div>
-        <h3>Cócteles</h3>
-        <p>Combinaciones especiales para acompañar buenos momentos.</p>
-      </article>
-      <article class="card">
-        <div class="number">03 / PARA TODOS</div>
-        <h3>Bebidas</h3>
-        <p>Una selección para encontrar el acompañamiento perfecto.</p>
-      </article>
+    <section class="menu-wrap" id="carta" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <div>
+          <h2 id="menu-title">Nuestra carta</h2>
+          <p>Elige una categoría y descubre tu próximo favorito.</p>
+        </div>
+      </div>
+      <nav class="category-nav" id="n" aria-label="Categorías de la carta"></nav>
+      <main id="m" aria-live="polite"></main>
     </section>
-  </main>
 
-  <section class="closing">
-    <h2>Tu próxima historia empieza aquí</h2>
-    <p>Ven con curiosidad. Quédate por el sabor.</p>
-  </section>
-  <footer>Secreto Urubamba · Una invitación a descubrir</footer>
-</body>
-</html>
+    <footer id="page-footer">
+      IMÁGENES REFERENCIALES PARA PRESENTACIÓN · SECRETO COCKTAIL AND FOOD · URUBAMBA
+    </footer>
+  </div>
+<script>
+// Las imágenes de productos se cargan desde imagen_url en Google Sheets.
+var ICONS = {
+  cubiertos: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/>',
+  copa: '<path d="M8 22h8M12 11v11M19 3l-7 8-7-8z"/>',
+  cerveza: '<path d="M17 11h1a3 3 0 0 1 0 6h-1M9 12v6M13 12v6M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8M4 8h14V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/>',
+  llama: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.4-2.300 1-3a2.500 2.500 0 0 0 2.500 2.500z"/>',
+  pez: '<path d="M3 8l4 4-4 4zM7 12c2-4 7-5 13 0-6 5-11 4-13 0z"/><circle cx="16" cy="11.500" r=".6"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0zM8 21h8M8 7c0-1.500 1-1.500 1-3M13 7c0-1.500 1-1.500 1-3"/>',
+  postre: '<path d="M3 21h18M4 21v-8h16v8M4 13c2-2 3 2 5 0s3 2 5 0 3 2 6 0M12 9V6"/>',
+  whisky: '<path d="M6 3h12l-1.500 17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1zM6.800 10h10.400"/>',
+  estrella: '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z"/>'
+};
+
+function icon(name, size) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+    ICONS[name] +
+    '</svg>';
+}
+
+var API_URL = "https://script.google.com/macros/s/AKfycbyGirqfPVS2KuEhOTUh2NNzXcM2MouSCTzvEbUL5s3YtZI_Paao437BsAJbui29HtIH0Q/exec";
+var cartaAPI = null;
+var apiError = null;
+var categoriaActual = "comida";
+
+function section(title) {
+  return '<h3 class="section-title">' + escapeHTML(title) + '</h3><div class="ornament"></div>';
+}
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeImageURL(value) {
+  if (!value) {
+    return "";
+  }
+
+  try {
+    var url = new URL(value, window.location.href);
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return "";
+    }
+
+    if (url.hostname === "drive.google.com" || url.hostname === "docs.google.com") {
+      var filePath = url.pathname.match(/\/file\/d\/([^/]+)/);
+      var fileId = url.searchParams.get("id") || (filePath && filePath[1]);
+
+      return fileId
+        ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(fileId) + "&sz=w1000"
+        : "";
+    }
+
+    return url.href;
+  } catch (error) {
+    return "";
+  }
+}
+
+function normalizeText(value) {
+  return String(value == null ? "" : value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function isActive(value) {
+  return value === true || value === 1 ||
+    ["true", "1", "si", "sí", "activo"].indexOf(normalizeText(value)) !== -1;
+}
+
+function sectionForTab(tab) {
+  var sectionNames = {
+    comida: ["comida", "food"],
+    cocteles: ["cocteles", "cocktails", "cocktail"],
+    bebidas: ["bebidas", "drinks", "beverages"]
+  };
+  return sectionNames[tab] || [];
+}
+
+function showImageFallback(image) {
+  var wrapper = image.parentNode;
+  wrapper.innerHTML = icon(wrapper.dataset.ic, 34);
+}
+
+function menuItem(product, iconName) {
+  var name = String(product.nombre || "");
+  var imageURL = safeImageURL(product.imagen_url);
+  var photo = imageURL
+    ? '<img src="' + escapeHTML(imageURL) + '" alt="' + escapeHTML(name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="showImageFallback(this)">'
+    : icon(iconName, 34);
+  var description = String(product.descripcion || "").trim();
+  var descriptionMarkup = description
+    ? '<p class="item-description">' + escapeHTML(description) + '</p>'
+    : "";
+  var price = Number(product.precio);
+  var priceMarkup = Number.isFinite(price)
+    ? '<p class="item-price">S/ ' + escapeHTML(price) + '</p>'
+    : "";
+
+  return '<article class="item">' +
+    '<div class="item-photo" data-ic="' + escapeHTML(iconName) + '">' + photo + '</div>' +
+    '<div class="item-copy">' +
+      '<h4 class="item-name">' + escapeHTML(name) + '</h4>' +
+      descriptionMarkup +
+      priceMarkup +
+    '</div>' +
+  '</article>';
+}
+
+function categoryIcon(tab) {
+  if (tab === "cocteles") {
+    return "copa";
+  }
+  if (tab === "bebidas") {
+    return "cerveza";
+  }
+  return "cubiertos";
+}
+
+function renderApiSection(tab) {
+  var sectionNames = sectionForTab(tab);
+  var products = cartaAPI.productos.filter(function(product) {
+    var productSection = normalizeText(product.seccion || product.seccion_padre);
+    return isActive(product.disponible) && sectionNames.indexOf(productSection) !== -1;
+  }).sort(function(first, second) {
+    return Number(first.orden || 0) - Number(second.orden || 0);
+  });
+  var categories = cartaAPI.categorias.filter(function(category) {
+    return isActive(category.activa) &&
+      sectionNames.indexOf(normalizeText(category.seccion_padre)) !== -1;
+  }).sort(function(first, second) {
+    return Number(first.orden_visual || 0) - Number(second.orden_visual || 0);
+  });
+  var sectionHasCategories = cartaAPI.categorias.some(function(category) {
+    return sectionNames.indexOf(normalizeText(category.seccion_padre)) !== -1;
+  });
+
+  if (!categories.length && products.length && !sectionHasCategories) {
+    var seenCategories = {};
+    categories = products.reduce(function(result, product) {
+      var name = String(product.categoria || "").trim();
+      var key = normalizeText(name);
+      if (name && !seenCategories[key]) {
+        seenCategories[key] = true;
+        result.push({ nombre_categoria: name, orden_visual: product.orden || 0 });
+      }
+      return result;
+    }, []);
+  }
+
+  if (!categories.length) {
+    return '<p class="menu-message">Aún no hay categorías activas en esta sección.</p>';
+  }
+
+  return categories.map(function(category) {
+    var categoryName = String(category.nombre_categoria || "").trim();
+    var categoryProducts = products.filter(function(product) {
+      return normalizeText(product.categoria) === normalizeText(categoryName);
+    });
+    var productsMarkup = categoryProducts.length
+      ? '<div class="items">' + categoryProducts.map(function(product) {
+          return menuItem(product, categoryIcon(tab));
+        }).join("") + '</div>'
+      : '<p class="menu-message">Aún no hay productos disponibles en esta categoría.</p>';
+
+    return section(categoryName) + productsMarkup;
+  }).join("");
+}
+
+function isConfigured(value) {
+  var text = String(value == null ? "" : value).trim();
+  return text !== "" && !(/^\(.*\)$/.test(text));
+}
+
+function renderContact() {
+  var config = cartaAPI && cartaAPI.configuracion ? cartaAPI.configuracion : {};
+  var phone = String(config.whatsapp_pedidos || "").replace(/\D/g, "");
+  var address = isConfigured(config.direccion_exacta) ? String(config.direccion_exacta).trim() : "";
+  var hours = isConfigured(config.horario_atencion) ? String(config.horario_atencion).trim() : "";
+  var contactDetails = "";
+  var contactButtons = '<a class="btn" href="https://instagram.com/secreto.cocktail" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a>';
+
+  if (/^\d{8,15}$/.test(phone)) {
+    contactDetails += '<p>Pedidos por WhatsApp: ' + escapeHTML(config.whatsapp_pedidos) + '</p>';
+    contactButtons += '<a class="btn outline" href="https://wa.me/' + phone + '" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>';
+  }
+
+  if (address) {
+    contactDetails += '<p>' + escapeHTML(address) + '</p>';
+    contactButtons += '<a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(address) + '" target="_blank" rel="noopener noreferrer">Cómo llegar</a>';
+  }
+
+  if (hours) {
+    contactDetails += '<p>Horario: ' + escapeHTML(hours) + '</p>';
+  }
+
+  return '<div class="info">' +
+    '<img class="info-logo" src="Logotipo%20dorado%20de%20Secreto.png" alt="Secreto Cocktail and Food" width="220" height="117">' +
+    '<p>' + escapeHTML(config.nombre_negocio || "Secreto Cocktail and Food") + ' · ' +
+      escapeHTML(config.ubicacion || "Urubamba · Cusco") + '</p>' +
+    '<p>@secreto.cocktail</p>' +
+    contactDetails +
+    '<p class="tag">' + escapeHTML(config.eslogan_principal || "Secreto… más que un cocktail, una experiencia.") + '</p>' +
+    contactButtons +
+  '</div>';
+}
+
+function renderCategory(tab) {
+  if (tab === "info") {
+    return renderContact();
+  }
+  if (apiError) {
+    return '<p class="menu-message error">No se pudo cargar la carta desde Google Sheets. Comprueba la conexión e inténtalo de nuevo.</p>' +
+      '<button class="btn" type="button" id="retry-loading">Reintentar</button>';
+  }
+  if (!cartaAPI) {
+    return '<p class="menu-message">Cargando la carta…</p>';
+  }
+  return renderApiSection(tab);
+}
+
+var TABS = [
+  ["comida", "cubiertos", "Comida"],
+  ["cocteles", "copa", "Cócteles"],
+  ["bebidas", "cerveza", "Bebidas"],
+  ["info", "estrella", "Contacto"]
+];
+var nav = document.getElementById("n");
+var menu = document.getElementById("m");
+
+function showCategory(category) {
+  categoriaActual = category;
+  menu.innerHTML = renderCategory(category);
+
+  Array.prototype.forEach.call(nav.children, function(button) {
+    var isActive = button.dataset.category === category;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  var retryButton = document.getElementById("retry-loading");
+  if (retryButton) {
+    retryButton.addEventListener("click", cargarCarta);
+  }
+}
+
+function updateBusinessConfig(config) {
+  var name = String(config.nombre_negocio || "Secreto Cocktail and Food");
+  var slogan = String(config.eslogan_principal || "El placer de descubrir algo diferente.");
+  var location = String(config.ubicacion || "URUBAMBA · CUSCO");
+
+  document.title = name + " · Carta";
+  document.getElementById("business-slogan").textContent = slogan;
+  document.getElementById("business-location").textContent = location;
+  document.getElementById("page-footer").textContent =
+    "IMÁGENES REFERENCIALES PARA PRESENTACIÓN · " + name + " · " + location;
+}
+
+function cargarDatosJSONP() {
+  return new Promise(function(resolve, reject) {
+    var callbackName = "secretoAppsScriptCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 1000000);
+    var script = document.createElement("script");
+    var timeout = window.setTimeout(function() {
+      cleanup();
+      reject(new Error("Tiempo de espera agotado al cargar la carta."));
+    }, 15000);
+
+    function cleanup() {
+      window.clearTimeout(timeout);
+      delete window[callbackName];
+      script.onerror = null;
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    }
+
+    window[callbackName] = function(data) {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("No se pudo cargar la respuesta JSONP de Apps Script."));
+    };
+
+    var url = new URL(API_URL);
+    url.searchParams.set("callback", callbackName);
+    script.src = url.toString();
+    script.async = true;
+    document.head.appendChild(script);
+  });
+}
+
+async function cargarCarta() {
+  apiError = null;
+  showCategory(categoriaActual);
+
+  try {
+    var data = await cargarDatosJSONP();
+    if (!data || data.status !== "ok" ||
+        !Array.isArray(data.categorias) || !Array.isArray(data.productos)) {
+      throw new Error("La respuesta no contiene el formato esperado (configuracion, categorias y productos).");
+    }
+
+    cartaAPI = data;
+    apiError = null;
+    updateBusinessConfig(data.configuracion || {});
+  } catch (error) {
+    console.error("Error al cargar la carta desde Apps Script:", error);
+    apiError = error;
+  }
+
+  showCategory(categoriaActual);
+}
+
+TABS.forEach(function(tab) {
+  var button = document.createElement("button");
+  button.type = "button";
+  button.dataset.category = tab[0];
+  button.innerHTML = "<span>" + icon(tab[1], 22) + "</span>" + tab[2];
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", function() {
+    showCategory(tab[0]);
+  });
+  nav.appendChild(button);
+});
+
+showCategory("comida");
+cargarCarta();
+</script></body></html>
