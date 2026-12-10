@@ -429,12 +429,45 @@
     }
 
     footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
       padding: 22px;
       border-top: 1px solid var(--line);
       color: #8f897a;
       font-size: 10px;
       letter-spacing: .12em;
       text-align: center;
+    }
+
+    .footer-reference,
+    .muni-credits {
+      margin: 0;
+    }
+
+    .footer-reference {
+      text-transform: uppercase;
+    }
+
+    .muni-credits {
+      padding-top: 5px;
+      color: #6f6a5f;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .muni-credits a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease, text-shadow .2s ease;
+    }
+
+    .muni-credits a:hover,
+    .muni-credits a:focus-visible {
+      color: #f1d58a;
+      text-shadow: 0 0 14px rgba(212, 177, 90, .28);
     }
 
     @media (max-width: 760px) {
@@ -541,9 +574,17 @@
       }
 
       footer {
+        gap: 4px;
         padding: 18px 16px;
         font-size: 9px;
         line-height: 1.8;
+      }
+
+      .muni-credits {
+        width: 100%;
+        margin-top: 2px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(212, 177, 90, .12);
       }
     }
 
@@ -620,10 +661,14 @@
     </section>
 
     <footer id="page-footer">
-    <p class="muni-credits">
-          Sitio web desarrollado por
-          <a href="https://www.facebook.com/profile.php?id=61566920405089" target="_blank" rel="noopener noreferrer">JC IT Solutions</a>
-        </p>    </footer>
+      <p class="footer-reference" id="footer-reference">
+        Imágenes referenciales para presentación · Secreto Cocktail and Food · Urubamba · Cusco
+      </p>
+      <p class="muni-credits">
+        Sitio web desarrollado por
+        <a href="https://www.facebook.com/profile.php?id=61566920405089" target="_blank" rel="noopener noreferrer">JC IT Solutions</a>
+      </p>
+    </footer>
   </div>
 <script>
 // Las imágenes de productos se cargan desde imagen_url en Google Sheets.
@@ -886,7 +931,7 @@ function updateBusinessConfig(config) {
   document.title = name + " · Carta";
   document.getElementById("business-slogan").textContent = slogan;
   document.getElementById("business-location").textContent = location;
-  document.getElementById("page-footer").textContent =
+  document.getElementById("footer-reference").textContent =
     "IMÁGENES REFERENCIALES PARA PRESENTACIÓN · " + name + " · " + location;
 }
 
