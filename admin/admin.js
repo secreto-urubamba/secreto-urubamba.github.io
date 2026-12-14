@@ -1,14 +1,14 @@
 'use strict';
 // Evita que el panel se cargue dentro de un iframe (clickjacking).
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error('frame');}
-const API='https://api.github.com',IDLE=15*60*1000,MAX_IMG=12*1024*1024;
+const API='https://api.github.com',REPO={o:'secreto-urubamba',n:'secreto-urubamba.github.io',b:'main'},IDLE=15*60*1000,MAX_IMG=12*1024*1024;
 const $=s=>document.querySelector(s);
 const h=(t,a,...k)=>{const e=document.createElement(t);for(const n in a||{}){const v=a[n];if(v==null||v===false)continue;
  if(n==='class')e.className=v;else if(n.startsWith('on')&&typeof v==='function')e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?'':v);}
  for(const c of k.flat()){if(c!=null&&c!==false)e.append(c.nodeType?c:String(c));}return e;};
 const S=(v,n)=>String(v??'').trim().slice(0,n);
 
-let token=null,repo=null,data=null,sha=null,dirty=false,tab='n',idle=null,fails=0,lock=0,idleOn=false;
+let token=null,repo=REPO,data=null,sha=null,dirty=false,tab='n',idle=null,fails=0,lock=0,idleOn=false;
 const pending=new Map(),pendingURL=new Map();
 
 function say(t,k){const s=$('#status');s.textContent=t||'';s.className=k||'';}
@@ -37,14 +37,12 @@ async function loadData(){
 async function login(e){
  e.preventDefault();
  if(Date.now()<lock)return say('Demasiados intentos. Espera un minuto.','err');
- const f=e.target.elements,o=f.owner.value.trim(),n=f.repo.value.trim(),b=f.branch.value.trim()||'main',t=f.token.value.trim();
- if(!/^[A-Za-z0-9-]{1,39}$/.test(o)||!/^[\w.-]{1,100}$/.test(n)||!/^[\w./-]{1,100}$/.test(b)||!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,255}$/.test(t))
-  return say('Revisa los datos: el token debe ser un token de GitHub válido.','err');
- token=t;f.token.value='';repo={o,n,b};say('Verificando…');
+ const f=e.target.elements,t=f.token.value.trim();
+ if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,255}$/.test(t))return say('El token no es un token de GitHub válido.','err');
+ token=t;f.token.value='';repo=REPO;say('Verificando…');
  try{
   const r=await gh(base());
   if(!r.permissions||!r.permissions.push)throw new Error('este token no tiene permiso de escritura en el repositorio.');
-  localStorage.setItem('secreto_repo',JSON.stringify(repo));
   await loadData();fails=0;say('');startIdle();$('#login').hidden=true;$('#app').hidden=false;render();
  }catch(err){token=null;if(++fails>=5){lock=Date.now()+60000;fails=0;}say('No se pudo entrar: '+err.message,'err');}}
 function logout(msg){token=null;data=null;sha=null;dirty=false;pending.clear();pendingURL.forEach(u=>URL.revokeObjectURL(u));pendingURL.clear();
@@ -155,9 +153,6 @@ function backup(){const u=URL.createObjectURL(new Blob([JSON.stringify(clean(dat
 
 /* ---------- inicio ---------- */
 (function init(){
- const f=$('#lf').elements;let r=null;try{r=JSON.parse(localStorage.getItem('secreto_repo')||'null');}catch{}
- if(r&&typeof r==='object'){f.owner.value=S(r.o,39);f.repo.value=S(r.n,100);f.branch.value=S(r.b,100)||'main';}
- else if(location.hostname.endsWith('.github.io')){f.owner.value=location.hostname.split('.')[0];f.repo.value=location.pathname.split('/')[1]||location.hostname;}
  $('#lf').addEventListener('submit',login);$('#pub').addEventListener('click',publish);
  $('#bk').addEventListener('click',backup);
  $('#out').addEventListener('click',()=>{if(!dirty||confirm('Hay cambios sin publicar. ¿Salir de todos modos?'))logout();});
