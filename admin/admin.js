@@ -37,14 +37,14 @@ async function loadData(){
 async function login(e){
  e.preventDefault();
  if(Date.now()<lock)return say('Demasiados intentos. Espera un minuto.','err');
- const f=e.target.elements,t=f.token.value.trim();
+ const f=e.target.elements,t=f.token.value.replace(/[\s\u200B-\u200D\uFEFF]/g,'');
  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,255}$/.test(t))return say('El token no es un token de GitHub válido.','err');
  token=t;f.token.value='';repo=REPO;say('Verificando…');
  try{
   const r=await gh(base());
   if(!r.permissions||!r.permissions.push)throw new Error('este token no tiene permiso de escritura en el repositorio.');
   await loadData();fails=0;say('');startIdle();$('#login').hidden=true;$('#app').hidden=false;render();
- }catch(err){token=null;if(++fails>=5){lock=Date.now()+60000;fails=0;}say('No se pudo entrar: '+err.message,'err');}}
+ }catch(err){token=null;if(++fails>=5){lock=Date.now()+60000;fails=0;}say(err instanceof TypeError?'No se pudo conectar con GitHub. Revisa tu conexión o abre el panel en Chrome/Safari (no desde el navegador de otra app).':'No se pudo entrar: '+err.message,'err');}}
 function logout(msg){token=null;data=null;sha=null;dirty=false;pending.clear();pendingURL.forEach(u=>URL.revokeObjectURL(u));pendingURL.clear();
  clearTimeout(idle);$('#app').hidden=true;$('#login').hidden=false;$('#main').replaceChildren();say(msg||'Sesión cerrada.');}
 function startIdle(){
