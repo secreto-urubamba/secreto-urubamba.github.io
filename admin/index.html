@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Panel de la carta</title>
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 <p id="status" role="status" aria-live="polite"></p>
@@ -15,9 +15,10 @@
 <section id="login">
   <h1>Panel de la carta</h1>
   <form id="lf" autocomplete="off">
-    <label class="f"><span>Token de acceso (fine-grained)</span><input name="token" type="password" required maxlength="300" autocomplete="off" spellcheck="false"></label>
+    <label class="f"><span>Token de acceso (fine-grained)</span><input name="token" type="password" required maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <button class="pri" type="submit">Entrar</button>
   </form>
+  <p class="hint">El token solo vive en la memoria de esta pestaña: no se guarda y se borra al cerrar o tras 15 minutos sin actividad. Cómo crearlo: ver README.</p>
 </section>
 
 <div id="app" hidden>
@@ -32,6 +33,43 @@
   <nav id="nav" aria-label="Secciones"></nav>
   <main id="main"></main>
 </div>
-<script src="admin.js" defer></script>
+<script src="admin.js?v=3" defer></script>
+</body>
+</html><!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Panel de la carta</title>
+<link rel="stylesheet" href="admin.css?v=3">
+</head>
+<body>
+<p id="status" role="status" aria-live="polite"></p>
+
+<section id="login">
+  <h1>Panel de la carta</h1>
+  <form id="lf" autocomplete="off">
+    <label class="f"><span>Token de acceso (fine-grained)</span><input name="token" type="password" required maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <button class="pri" type="submit">Entrar</button>
+  </form>
+  <p class="hint">El token solo vive en la memoria de esta pestaña: no se guarda y se borra al cerrar o tras 15 minutos sin actividad. Cómo crearlo: ver README.</p>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <h1>Carta · Secreto</h1>
+    <div class="bt">
+      <button type="button" id="bk" class="sm">Descargar respaldo</button>
+      <button type="button" id="out" class="sm">Salir</button>
+      <button type="button" id="pub" class="pri" disabled>Publicar cambios</button>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Secciones"></nav>
+  <main id="main"></main>
+</div>
+<script src="admin.js?v=3" defer></script>
 </body>
 </html>
