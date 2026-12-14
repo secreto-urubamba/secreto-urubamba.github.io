@@ -224,7 +224,7 @@
               "nombre": "Secreto Cocktail",
               "descripcion": "Clarificado con licor base de tequila e ingredientes secretos…",
               "precio": 27,
-              "imagen": "images/img-mxmq6mfi-9zy1le.jpg",
+              "imagen": "",
               "disponible": true
             },
             {
@@ -300,7 +300,7 @@
               "nombre": "Manhattan",
               "descripcion": "",
               "precio": 27,
-              "imagen": "",
+              "imagen": "images/img-mxmqk32n-x5kh8v.jpg",
               "disponible": true
             },
             {
